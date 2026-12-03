@@ -30,3 +30,5 @@ Report a vulnerability privately, never in a public issue: on this repository's 
 
 Running the core yourself is not supported (README, "Running it yourself"). Issues about it are
 read, but may be closed without a fix.
+
+A line to try the Action that closes pull requests.
