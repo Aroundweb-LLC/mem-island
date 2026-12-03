@@ -1,0 +1,269 @@
+/* The pages of signing in for an agent (login.html, consent.html, oauth.js): what they need
+   of the board's former look, on its own. The board itself is web/. */
+
+:root {
+  --bg: #f1f3f6;
+  --surface: #ffffff;
+  --sunken: #e6e9ee;
+  --fg: #19212c;
+  --muted: #5b6676;
+  --line: #d4d9e1;
+  --accent: #2d5b97;
+  --accent-fg: #ffffff;
+  --danger: #b42318;
+  --st-todo: #6b7585;
+  --st-doing: #2d5b97;
+  --st-waiting: #a4630d;
+  --st-done: #2e7a4d;
+  --c-blue: #2d5b97;
+  --c-violet: #6a4aa0;
+  --c-amber: #98570f;
+  --c-teal: #17756d;
+  --c-rose: #a83a5b;
+  --c-green: #2e7a4d;
+  --c-slate: #556274;
+  --shadow: 0 1px 2px rgb(16 24 40 / 0.08);
+  --overlay: rgb(12 17 24 / 0.45);
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Fira Sans', Ubuntu, sans-serif;
+  --font-mono: ui-monospace, 'Fira Mono', 'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas,
+    monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1318;
+    --surface: #1b222c;
+    --sunken: #151a21;
+    --fg: #e2e7ee;
+    --muted: #9aa5b4;
+    --line: #2b3441;
+    --accent: #82aae4;
+    --accent-fg: #0d1520;
+    --danger: #f2867c;
+    --st-todo: #98a3b3;
+    --st-doing: #82aae4;
+    --st-waiting: #e2a95c;
+    --st-done: #6dc192;
+    --c-blue: #82aae4;
+    --c-violet: #b39ce2;
+    --c-amber: #e2a95c;
+    --c-teal: #5fc3b8;
+    --c-rose: #ec8fa9;
+    --c-green: #6dc192;
+    --c-slate: #a3afbf;
+    --shadow: none;
+    --overlay: rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.wrap {
+  max-width: 1500px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12.5px;
+}
+
+.btn,
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--fg);
+}
+
+.btn {
+  font-size: 13px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  border-color: var(--muted);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 500;
+}
+
+input,
+select,
+textarea {
+  font-size: 13.5px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+}
+
+.bar {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-block: 8px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.link-btn {
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field > span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.auth {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(380px, 100%);
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.auth-form h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.auth-form p {
+  margin: 0;
+}
+
+.auth-form .btn.primary {
+  align-self: flex-start;
+}
+
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.auth-links .link-btn {
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+.error {
+  color: var(--danger);
+}
+
+/* A client whose name nothing checks (MI-174). */
+.warn {
+  color: var(--c-amber);
+}
+
+.error:empty {
+  display: none;
+}

@@ -1,0 +1,3039 @@
+/* The page in Mantine. Layout: a slim bar across the top (the colour scheme on its right), the
+   sidebar on the left (the project, its views and files, the account at its foot), and the view
+   beside it. On a phone the sidebar is a drawer. The board's columns sit side by side, folding
+   to two and then one as the room beside the sidebar narrows. */
+
+/* The theme's changes to Mantine's variables (main.jsx adds none of its own). */
+:root {
+  --mantine-radius-default: var(--mantine-radius-md);
+  --mantine-cursor-type: pointer;
+  --kb-header: 49px;
+  --kb-sidebar: 268px;
+}
+
+/* The page's colours, as the account chose them (Account → Account → Theme; data-kb-theme on
+   <html>, set by scheme.js before the page draws): ocean is Mantine's blue, the others map its
+   primary colour onto another of its palettes and tint the page's ground. Light or dark is the
+   browser's own, beside it. */
+:root {
+  --kb-ground: var(--mantine-color-gray-0);
+  --kb-ground-dark: var(--mantine-color-dark-8);
+  /* The sidebar's Files, apart from its views: a light tint of the theme's colour, its head a
+     shade darker. */
+  --kb-files: color-mix(in srgb, var(--mantine-primary-color-filled) 5%, var(--mantine-color-gray-0));
+  --kb-files-head: color-mix(in srgb, var(--mantine-primary-color-filled) 11%, var(--mantine-color-gray-1));
+}
+
+:root[data-mantine-color-scheme='dark'] {
+  --kb-files: color-mix(in srgb, var(--mantine-primary-color-filled) 6%, var(--mantine-color-dark-7));
+  --kb-files-head: color-mix(in srgb, var(--mantine-primary-color-filled) 12%, var(--mantine-color-dark-6));
+}
+
+:root[data-kb-theme='forest'] {
+  --mantine-primary-color-0: var(--mantine-color-teal-0);
+  --mantine-primary-color-1: var(--mantine-color-teal-1);
+  --mantine-primary-color-2: var(--mantine-color-teal-2);
+  --mantine-primary-color-3: var(--mantine-color-teal-3);
+  --mantine-primary-color-4: var(--mantine-color-teal-4);
+  --mantine-primary-color-5: var(--mantine-color-teal-5);
+  --mantine-primary-color-6: var(--mantine-color-teal-6);
+  --mantine-primary-color-7: var(--mantine-color-teal-7);
+  --mantine-primary-color-8: var(--mantine-color-teal-8);
+  --mantine-primary-color-9: var(--mantine-color-teal-9);
+  --mantine-primary-color-filled: var(--mantine-color-teal-filled);
+  --mantine-primary-color-filled-hover: var(--mantine-color-teal-filled-hover);
+  --mantine-primary-color-light: var(--mantine-color-teal-light);
+  --mantine-primary-color-light-hover: var(--mantine-color-teal-light-hover);
+  --mantine-primary-color-light-color: var(--mantine-color-teal-light-color);
+  --kb-ground: #f1f7f4;
+  --kb-ground-dark: #111a16;
+}
+
+:root[data-kb-theme='grape'] {
+  --mantine-primary-color-0: var(--mantine-color-violet-0);
+  --mantine-primary-color-1: var(--mantine-color-violet-1);
+  --mantine-primary-color-2: var(--mantine-color-violet-2);
+  --mantine-primary-color-3: var(--mantine-color-violet-3);
+  --mantine-primary-color-4: var(--mantine-color-violet-4);
+  --mantine-primary-color-5: var(--mantine-color-violet-5);
+  --mantine-primary-color-6: var(--mantine-color-violet-6);
+  --mantine-primary-color-7: var(--mantine-color-violet-7);
+  --mantine-primary-color-8: var(--mantine-color-violet-8);
+  --mantine-primary-color-9: var(--mantine-color-violet-9);
+  --mantine-primary-color-filled: var(--mantine-color-violet-filled);
+  --mantine-primary-color-filled-hover: var(--mantine-color-violet-filled-hover);
+  --mantine-primary-color-light: var(--mantine-color-violet-light);
+  --mantine-primary-color-light-hover: var(--mantine-color-violet-light-hover);
+  --mantine-primary-color-light-color: var(--mantine-color-violet-light-color);
+  --kb-ground: #f6f4fb;
+  --kb-ground-dark: #17141e;
+}
+
+:root[data-kb-theme='sunset'] {
+  --mantine-primary-color-0: var(--mantine-color-orange-0);
+  --mantine-primary-color-1: var(--mantine-color-orange-1);
+  --mantine-primary-color-2: var(--mantine-color-orange-2);
+  --mantine-primary-color-3: var(--mantine-color-orange-3);
+  --mantine-primary-color-4: var(--mantine-color-orange-4);
+  --mantine-primary-color-5: var(--mantine-color-orange-5);
+  --mantine-primary-color-6: var(--mantine-color-orange-6);
+  --mantine-primary-color-7: var(--mantine-color-orange-7);
+  --mantine-primary-color-8: var(--mantine-color-orange-8);
+  --mantine-primary-color-9: var(--mantine-color-orange-9);
+  --mantine-primary-color-filled: var(--mantine-color-orange-filled);
+  --mantine-primary-color-filled-hover: var(--mantine-color-orange-filled-hover);
+  --mantine-primary-color-light: var(--mantine-color-orange-light);
+  --mantine-primary-color-light-hover: var(--mantine-color-orange-light-hover);
+  --mantine-primary-color-light-color: var(--mantine-color-orange-light-color);
+  --kb-ground: #fbf6f1;
+  --kb-ground-dark: #1c1611;
+}
+
+/* Mantine's colour "primary" (main.jsx): the theme's own, whichever it is, for what follows the
+   theme (what waits on the user, the sidebar's marks, info). A colour Mantine knows by name
+   resolves to that name's variables: these send each to the theme's primary colour. */
+:root {
+  --mantine-color-primary-0: var(--mantine-primary-color-0);
+  --mantine-color-primary-1: var(--mantine-primary-color-1);
+  --mantine-color-primary-2: var(--mantine-primary-color-2);
+  --mantine-color-primary-3: var(--mantine-primary-color-3);
+  --mantine-color-primary-4: var(--mantine-primary-color-4);
+  --mantine-color-primary-5: var(--mantine-primary-color-5);
+  --mantine-color-primary-6: var(--mantine-primary-color-6);
+  --mantine-color-primary-7: var(--mantine-primary-color-7);
+  --mantine-color-primary-8: var(--mantine-primary-color-8);
+  --mantine-color-primary-9: var(--mantine-primary-color-9);
+  --mantine-color-primary-filled: var(--mantine-primary-color-filled);
+  --mantine-color-primary-filled-hover: var(--mantine-primary-color-filled-hover);
+  --mantine-color-primary-light: var(--mantine-primary-color-light);
+  --mantine-color-primary-light-hover: var(--mantine-primary-color-light-hover);
+  --mantine-color-primary-light-color: var(--mantine-primary-color-light-color);
+  --mantine-color-primary-outline: var(--mantine-primary-color-filled);
+  --mantine-color-primary-outline-hover: var(--mantine-primary-color-light);
+  --mantine-color-primary-text: var(--mantine-primary-color-light-color);
+  --mantine-color-primary-contrast: var(--mantine-primary-color-contrast, var(--mantine-color-white));
+}
+
+/* Contrast: black on white with a black primary in light; in dark, white on a near-black ground
+   with a bright blue one, whose filled controls take black text (it reads better on that blue
+   than white). Text, dimmed text and borders darker (or lighter) than Mantine's. */
+:root[data-kb-theme='contrast'] {
+  --mantine-primary-color-0: var(--mantine-color-gray-0);
+  --mantine-primary-color-1: var(--mantine-color-gray-1);
+  --mantine-primary-color-2: var(--mantine-color-gray-3);
+  --mantine-primary-color-3: var(--mantine-color-gray-5);
+  --mantine-primary-color-4: var(--mantine-color-gray-7);
+  --mantine-primary-color-5: var(--mantine-color-gray-8);
+  --mantine-primary-color-6: #000;
+  --mantine-primary-color-7: #000;
+  --mantine-primary-color-8: #000;
+  --mantine-primary-color-9: #000;
+  --mantine-primary-color-filled: #000;
+  --mantine-primary-color-filled-hover: #343a40;
+  --mantine-primary-color-light: #e9ecef;
+  --mantine-primary-color-light-hover: #dee2e6;
+  --mantine-primary-color-light-color: #000;
+  --mantine-color-text: #000;
+  --mantine-color-dimmed: #343a40;
+  --mantine-color-default-border: #495057;
+  --mantine-color-anchor: #000;
+  --kb-ground: #fff;
+  --kb-ground-dark: #111216;
+}
+
+:root[data-kb-theme='contrast'][data-mantine-color-scheme='dark'] {
+  --mantine-primary-color-6: #4dabf7;
+  --mantine-primary-color-7: #4dabf7;
+  --mantine-primary-color-8: #74c0fc;
+  --mantine-primary-color-9: #74c0fc;
+  --mantine-primary-color-filled: #4dabf7;
+  --mantine-primary-color-filled-hover: #74c0fc;
+  --mantine-primary-color-light: rgba(77, 171, 247, 0.2);
+  --mantine-primary-color-light-hover: rgba(77, 171, 247, 0.3);
+  --mantine-primary-color-light-color: #74c0fc;
+  --mantine-color-text: #fff;
+  --mantine-color-dimmed: #ced4da;
+  --mantine-color-default-border: #50565e;
+  --mantine-color-anchor: #74c0fc;
+  --mantine-color-body: #17191d;
+}
+
+:root[data-kb-theme='contrast'][data-mantine-color-scheme='dark'] :is(.mantine-Button-root, .mantine-ActionIcon-root, .mantine-Badge-root)[data-variant='filled'],
+:root[data-kb-theme='contrast'][data-mantine-color-scheme='dark'] .mantine-Checkbox-icon {
+  color: #000;
+}
+
+body {
+  background: var(--kb-ground);
+}
+
+[data-mantine-color-scheme='dark'] body {
+  background: var(--kb-ground-dark);
+}
+
+.kb-spacer {
+  flex: 1;
+}
+
+/* The shell */
+
+.kb-shell {
+  display: grid;
+  grid-template-columns: var(--kb-sidebar) minmax(0, 1fr);
+  grid-template-rows: var(--kb-header) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+/* No sidebar: on a phone, and while signing in or loading. */
+@media (max-width: 48em) {
+  .kb-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.kb-shell[data-bare] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.kb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The bar across the top */
+
+.kb-header {
+  grid-column: 1 / -1;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--mantine-color-body);
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.kb-header-inner {
+  height: calc(var(--kb-header) - 1px);
+  padding-inline: 16px;
+}
+
+.kb-brand {
+  display: flex;
+  flex: none;
+}
+
+/* Signed in, the logo is the way to every project (MI-80). */
+button.kb-brand {
+  border-radius: var(--mantine-radius-sm);
+  cursor: pointer;
+}
+
+/* On a phone, the mark and the open project's name (MI-107), cut when long. */
+button.kb-brand:has(.kb-brand-project) {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.kb-brand-project {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kb-brand-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--mantine-font-size-md);
+  font-weight: 700;
+  color: var(--mantine-color-text);
+}
+
+button.kb-brand:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 4px;
+}
+
+.kb-brand-dark,
+[data-mantine-color-scheme='dark'] .kb-brand-light {
+  display: none;
+}
+
+[data-mantine-color-scheme='dark'] .kb-brand-dark {
+  display: block;
+}
+
+.kb-guide-code {
+  white-space: pre-wrap;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* The sidebar */
+
+.kb-sidebar {
+  position: sticky;
+  top: var(--kb-header);
+  height: calc(100dvh - var(--kb-header));
+  background: var(--mantine-color-body);
+  border-right: 1px solid var(--mantine-color-default-border);
+  min-width: 0;
+}
+
+.kb-sidebar-drawer {
+  position: static;
+  height: 100dvh;
+  border-right: 0;
+}
+
+.kb-sidebar-inner {
+  height: 100%;
+  min-height: 0;
+}
+
+.kb-sidebar-project {
+  padding: 12px 12px 8px;
+}
+
+.kb-project {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Its two tabs (MI-94), Menu and Files: each has the height down to the account, and scrolls. */
+.kb-side-tabs,
+.kb-side-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.kb-side-tabs .mantine-Tabs-list {
+  flex: none;
+}
+
+/* Each tab half the sidebar, its icon beside its word in the middle of it. */
+.kb-side-tabs .mantine-Tabs-tab {
+  justify-content: center;
+}
+
+.kb-side-tabs .mantine-Tabs-tabLabel {
+  flex: none;
+}
+
+.kb-menu {
+  flex: 1 1 0;
+  min-height: 0;
+  padding-top: 8px;
+}
+
+.kb-nav {
+  padding: 0 8px 8px;
+}
+
+/* The menu's groups, Knowledge and Work, each under its heading. */
+.kb-nav-title {
+  padding: 8px 20px 4px;
+  letter-spacing: 0.04em;
+}
+
+/* A card's title and text are changed in place: the pointer over them says so. */
+.kb-card-heading[data-editable],
+.kb-card-body[data-editable] {
+  border-radius: var(--mantine-radius-sm);
+  cursor: text;
+  margin-inline: -6px;
+  padding-inline: 6px;
+  outline: 1px solid transparent;
+  transition: outline-color 120ms ease;
+}
+
+.kb-card-heading[data-editable]:hover,
+.kb-card-body[data-editable]:hover,
+.kb-card-heading[data-editable]:focus-visible,
+.kb-card-body[data-editable]:focus-visible {
+  outline-color: var(--mantine-color-default-border);
+}
+
+.kb-card-body[data-editable] {
+  min-height: 2.5em;
+  padding-block: 4px;
+}
+
+.kb-inline-title input {
+  font-size: var(--mantine-h3-font-size);
+  font-weight: var(--mantine-h3-font-weight, 700);
+}
+
+.kb-rte-compact .ProseMirror {
+  min-height: 8em;
+}
+
+.kb-nav .mantine-NavLink-root,
+.kb-doc-link {
+  border-radius: var(--mantine-radius-sm);
+}
+
+/* The Files' folders (Folders.jsx): one level, a document dragged onto one goes in it. */
+.kb-folder,
+.kb-folder-loose {
+  border-radius: var(--mantine-radius-sm);
+  outline: 1px dashed transparent;
+}
+
+.kb-folder[data-over],
+.kb-folder-loose[data-over] {
+  outline-color: var(--mantine-primary-color-filled);
+  background: var(--mantine-primary-color-light);
+}
+
+.kb-folder-loose {
+  min-height: 8px;
+}
+
+.kb-folder-empty {
+  padding: 4px 12px 6px;
+}
+
+.kb-folder-kept {
+  padding: 4px 12px 6px;
+}
+
+/* The Files tab: how many there are and the ways to add one, then the tree. */
+.kb-files-bar {
+  flex: none;
+  padding: 8px 12px 6px 20px;
+  background: var(--kb-files-head);
+}
+
+/* The Files fill the sidebar down to the account, scrolling when they are many. */
+.kb-docs {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 4px 8px 0;
+  background: var(--kb-files);
+}
+
+.kb-docs-empty {
+  padding: 2px 12px 8px;
+}
+
+.kb-sidebar-foot {
+  padding: 8px 8px 10px;
+}
+
+.kb-sidebar-tools {
+  padding: 6px 8px;
+}
+
+.kb-user {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.kb-user:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+.kb-user-name {
+  min-width: 0;
+}
+
+/* The project */
+
+.kb-main {
+  min-width: 0;
+  padding-inline: 20px;
+  container-type: inline-size;
+}
+
+.kb-intro {
+  padding-block: 20px 8px;
+}
+
+/* Every page keeps to its width, in the middle of a wide screen: Tasks (the board and its
+   calendar) the widest, then the Dashboard, the Vault, Files, Decisions and Reviews, then Settings
+   and the Account. */
+.kb-tasks,
+.kb-dash,
+.kb-vault,
+.kb-doc,
+.kb-adrs,
+.kb-adr,
+.kb-settings {
+  margin-inline: auto;
+}
+
+.kb-tasks {
+  max-width: 1440px;
+  /* Its tabs start the page (MI-65): no title above them. */
+  padding-top: 12px;
+}
+
+.kb-title {
+  font-size: 22px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* On a phone (MI-139) a page's header lets its buttons go below its title, and the title breaks
+   between words only, never inside one ("Ski / lls"); a row of a text or a field with its select and
+   button gives the text or the field the whole width, the rest on a line below (kb-stack-phone). */
+@media (max-width: 48em) {
+  .kb-intro.mantine-Group-root,
+  .kb-intro > .mantine-Group-root {
+    flex-wrap: wrap;
+    row-gap: var(--mantine-spacing-xs);
+  }
+
+  .kb-intro .kb-title {
+    overflow-wrap: break-word;
+  }
+
+  .mantine-Group-root.kb-stack-phone {
+    flex-wrap: wrap;
+  }
+
+  .kb-stack-phone > .kb-grow,
+  .kb-stack-phone > .mantine-Text-root {
+    flex: 1 1 100%;
+  }
+}
+
+/* The memory's brief on a phone: room between its title's buttons and its text. */
+@media (max-width: 48em) {
+  .kb-memory-brief > .mantine-Group-root:first-child {
+    margin-bottom: var(--mantine-spacing-xs);
+  }
+}
+
+.kb-desc {
+  max-width: 70ch;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.kb-problems {
+  margin: 4px 0;
+  padding-left: 20px;
+  font-size: var(--mantine-font-size-sm);
+}
+
+.kb-toolbar {
+  position: sticky;
+  top: var(--kb-header);
+  z-index: 3;
+  padding-block: 10px;
+  padding-inline: var(--mantine-spacing-md);
+  background: var(--mantine-color-gray-0);
+}
+
+[data-mantine-color-scheme='dark'] .kb-toolbar {
+  background: var(--mantine-color-dark-8);
+}
+
+.kb-search {
+  width: min(280px, 100%);
+}
+
+/* The field's own × (CloseButton) clears it, so the browser's is not shown beside it. */
+.kb-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.kb-chip-count {
+  margin-left: 4px;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The columns */
+
+.kb-board {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding-block: 4px 40px;
+  overflow-x: auto;
+}
+
+/* Side by side, the columns share the board's width, none under 210px; a minimized one (MI-82)
+   is a thin strip, its name written downwards. */
+.kb-board > .kb-column {
+  flex: 1 1 0;
+  min-width: 210px;
+}
+
+.kb-column-fold {
+  flex: none;
+  margin-left: auto;
+}
+
+@container (min-width: 820.02px) {
+  .kb-board > .kb-column[data-folded] {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding-inline: 4px;
+  }
+
+  .kb-column[data-folded] .kb-column-head {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 2px 0 6px;
+  }
+
+  .kb-column[data-folded] .kb-column-name {
+    writing-mode: vertical-rl;
+    max-height: 180px;
+  }
+
+  .kb-column[data-folded] .kb-column-fold {
+    margin-left: 0;
+  }
+}
+
+/* Narrower, the columns stack, two abreast and then one: a minimized one is its head alone. */
+@container (max-width: 820px) {
+  .kb-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .kb-board > .kb-column {
+    min-width: 0;
+  }
+}
+
+@container (max-width: 520px) {
+  .kb-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.kb-column {
+  background: var(--mantine-color-gray-1);
+  border: 1px solid transparent;
+  min-width: 0;
+}
+
+[data-mantine-color-scheme='dark'] .kb-column {
+  background: var(--mantine-color-dark-7);
+}
+
+.kb-column[data-over] {
+  border-color: var(--mantine-primary-color-filled);
+}
+
+.kb-column-head {
+  padding: 4px 4px 2px;
+}
+
+.kb-column-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kb-list {
+  min-height: 44px;
+  padding-top: 2px;
+}
+
+.kb-list-empty {
+  font-size: var(--mantine-font-size-xs);
+  color: var(--mantine-color-dimmed);
+  text-align: center;
+  padding: 12px 10px;
+  border: 1px dashed var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.kb-marker {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--mantine-primary-color-filled);
+  margin-block: -4.5px;
+}
+
+.kb-card {
+  padding: 8px 10px 9px;
+  gap: 4px;
+  cursor: pointer;
+  min-width: 0;
+  box-shadow: var(--mantine-shadow-xs);
+}
+
+.kb-card:hover {
+  border-color: var(--mantine-primary-color-light-color);
+}
+
+.kb-card[data-dragging] {
+  opacity: 0.4;
+}
+
+/* A group's cards in a column (MI-66): a head that folds them and drags them, then the cards. */
+.kb-group {
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-gray-2);
+  padding: 2px 4px 4px;
+}
+
+[data-mantine-color-scheme='dark'] .kb-group {
+  background: var(--mantine-color-dark-6);
+}
+
+/* Each group in its own soft tint (MI-79), one of six, the same in every column (groupTints):
+   neighbours in the order far apart in hue. */
+[data-tint='0'] {
+  --kb-tint: var(--mantine-color-blue-6);
+}
+
+[data-tint='1'] {
+  --kb-tint: var(--mantine-color-orange-6);
+}
+
+[data-tint='2'] {
+  --kb-tint: var(--mantine-color-teal-6);
+}
+
+[data-tint='3'] {
+  --kb-tint: var(--mantine-color-pink-6);
+}
+
+[data-tint='4'] {
+  --kb-tint: var(--mantine-color-lime-6);
+}
+
+[data-tint='5'] {
+  --kb-tint: var(--mantine-color-grape-6);
+}
+
+.kb-group[data-tint] {
+  background: color-mix(in srgb, var(--kb-tint) 12%, var(--mantine-color-gray-2));
+}
+
+[data-mantine-color-scheme='dark'] .kb-group[data-tint] {
+  background: color-mix(in srgb, var(--kb-tint) 16%, var(--mantine-color-dark-6));
+}
+
+/* A card alone of its group in a column says the group's colour with a dot before its name. */
+.kb-card-group[data-tint]::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--kb-tint);
+}
+
+.kb-group[data-dragging] {
+  opacity: 0.4;
+}
+
+.kb-group-head {
+  min-height: 26px;
+}
+
+.kb-group-head[draggable='true'] {
+  cursor: grab;
+}
+
+.kb-group-toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 2px;
+  border-radius: var(--mantine-radius-sm);
+  color: var(--mantine-color-dimmed);
+}
+
+.kb-group-toggle:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+}
+
+.kb-group-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kb-card[data-warn] {
+  border-color: var(--mantine-color-orange-5);
+}
+
+.kb-card:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 1px;
+}
+
+.kb-card-top {
+  min-height: 18px;
+}
+
+.kb-key {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 11.5px;
+  color: var(--mantine-color-dimmed);
+}
+
+.kb-card-title,
+.kb-card-group,
+.kb-card-heading {
+  overflow-wrap: anywhere;
+}
+
+.kb-empty {
+  max-width: 520px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+/* The card's dialog */
+
+.kb-dlg-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+/* A card's word on its title and text (MI-49), and its column, narrower on a phone. */
+.kb-card-save {
+  flex: none;
+  white-space: nowrap;
+}
+
+.kb-card-column {
+  flex: none;
+  width: 160px;
+}
+
+@media (max-width: 48em) {
+  .kb-card-column {
+    width: 118px;
+  }
+
+  /* On a phone the bar keeps Back, the key, the column and ⋯ (MI-141): its save word shows only
+     while it is not "Saved" (being saved, a conflict, an error). */
+  .kb-card-save:not([data-status]) {
+    display: none;
+  }
+}
+
+/* The card's foot (MI-67): its fingerprint and Show on the board, at the dialog's foot from the
+   start, however long the card, as its head is at its top; it reaches the dialog's edges. */
+.kb-dlg-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 999;
+  margin: var(--mantine-spacing-lg) calc(-1 * var(--mb-padding, var(--mantine-spacing-md))) calc(-1 * var(--mb-padding, var(--mantine-spacing-md)));
+  padding: 8px var(--mb-padding, var(--mantine-spacing-md));
+  border-top: 1px solid var(--mantine-color-default-border);
+  background-color: var(--mantine-color-body);
+}
+
+/* The card's column (MI-81): its properties on the right, in a colour a little apart from its
+   body's, from the dialog's head to its foot and out to its edge. */
+.kb-dlg-cols[data-side] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+}
+
+.kb-dlg-cols[data-side] > .kb-dlg-main {
+  padding: 0 var(--mb-padding, var(--mantine-spacing-md)) var(--mantine-spacing-lg) 0;
+}
+
+.kb-dlg-side {
+  margin-right: calc(-1 * var(--mb-padding, var(--mantine-spacing-md)));
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md) var(--mantine-spacing-lg);
+  border-left: 1px solid var(--mantine-color-default-border);
+  background-color: var(--mantine-color-gray-0);
+  min-width: 0;
+}
+
+[data-mantine-color-scheme='dark'] .kb-dlg-side {
+  background-color: var(--mantine-color-dark-6);
+}
+
+.kb-dlg-cols[data-side] + .kb-dlg-foot {
+  margin-top: 0;
+}
+
+/* A click on the key copies it (MI-67). */
+.kb-key-copy {
+  flex: none;
+  border-radius: var(--mantine-radius-sm);
+  cursor: copy;
+}
+
+.kb-key-copy:hover {
+  color: var(--mantine-color-text);
+}
+
+.kb-key-copy:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+
+.kb-sig-days {
+  margin-bottom: var(--mantine-spacing-xs);
+}
+
+.kb-card-body {
+  font-size: var(--mantine-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+/* A card's commits and pull requests */
+
+.kb-card-links {
+  margin-left: auto;
+  color: var(--mantine-color-dimmed);
+}
+
+.kb-card-claim {
+  color: var(--mantine-color-violet-6);
+}
+
+.kb-card-blocked {
+  color: var(--mantine-color-orange-6);
+}
+
+.kb-card-criteria[data-all] {
+  color: var(--mantine-color-green-7);
+}
+
+.kb-card-due {
+  color: var(--mantine-color-dimmed);
+}
+
+.kb-card-due[data-due='soon'] {
+  color: var(--mantine-color-orange-7);
+}
+
+.kb-card-due[data-due='late'] {
+  color: var(--mantine-color-red-7);
+}
+
+.kb-comment[data-agent] {
+  border-left: 3px solid var(--mantine-color-violet-5);
+}
+
+.kb-comment-body {
+  font-size: var(--mantine-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.kb-comment-body > div > :first-child {
+  margin-top: 0;
+}
+
+.kb-comment-body > div > :last-child {
+  margin-bottom: 0;
+}
+
+.kb-link-ref {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 12px;
+  color: var(--mantine-color-anchor);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.kb-link-ref:hover {
+  text-decoration: underline;
+}
+
+.kb-link-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.kb-link-meta {
+  white-space: nowrap;
+}
+
+/* On a phone a commit's or pull request's author and time go on a line below (MI-141), and its
+   message takes the room beside its icon and sha. */
+@media (max-width: 48em) {
+  .kb-link {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .kb-link-title {
+    flex: 1 1 0;
+  }
+
+  .kb-link-meta {
+    flex: 1 1 100%;
+    padding-left: 23px;
+  }
+}
+
+/* A task list's item shows its box, not a bullet too. */
+.kb-card-body li:has(> .box) {
+  list-style: none;
+  margin-left: -1.1em;
+}
+
+.kb-details textarea {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .kb-form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kb-form-row > * {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kb-card {
+    transition: border-color 120ms ease;
+  }
+}
+
+/* Settings */
+
+.kb-settings {
+  max-width: 860px;
+  padding-bottom: 60px;
+}
+
+.kb-settings-panel {
+  max-width: 760px;
+}
+
+/* The operator's console (ConsoleView.jsx): its lists are grids, as wide as the other pages of lists. */
+.kb-console,
+.kb-console .kb-settings-panel {
+  max-width: 1280px;
+}
+
+/* The console's Overview (MI-43): a tile for each figure, as many in a row as fit. */
+.kb-console-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--mantine-spacing-md);
+}
+
+.kb-console-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* The operator's announcement to everyone (App.jsx, MI-43), above every page. */
+.kb-announcement {
+  margin-bottom: var(--mantine-spacing-md);
+}
+
+/* A newer version is out (Recover.jsx, MI-161): the banner above every page, and what shows in
+   place of a part that failed to draw. */
+.kb-new-version {
+  margin-bottom: var(--mantine-spacing-md);
+}
+.kb-recover-said {
+  text-align: center;
+  max-width: 28rem;
+}
+
+/* The console's emails (ConsoleEmails.jsx, MI-44): each email a tab on the left, its template and
+   preview beside it; above them on a phone. */
+.kb-email-tabs .mantine-Tabs-list {
+  flex: none;
+  width: 210px;
+}
+
+.kb-email-panel {
+  flex: 1;
+  min-width: 0;
+  padding-left: var(--mantine-spacing-lg);
+}
+
+.kb-email-body textarea {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 13px;
+}
+
+.kb-email-preview {
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  padding: 12px 16px;
+}
+
+.kb-email-content {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.kb-email-content p,
+.kb-email-content ul {
+  margin: 0 0 10px;
+}
+
+.kb-email-content ul {
+  padding-left: 20px;
+}
+
+.kb-email-content strong {
+  font-size: 16px;
+}
+
+.kb-email-versions {
+  border-left: 2px solid var(--mantine-color-default-border);
+  padding-left: 10px;
+}
+
+@media (max-width: 48em) {
+  .kb-email-tabs {
+    flex-direction: column;
+  }
+
+  .kb-email-tabs .mantine-Tabs-list {
+    width: auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .kb-email-panel {
+    padding-left: 0;
+    padding-top: var(--mantine-spacing-md);
+  }
+}
+
+.kb-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.kb-flex-none {
+  flex: none;
+}
+
+/* Settings → General: deleting the project (MI-40). */
+.kb-danger-zone {
+  border-color: var(--mantine-color-red-filled);
+}
+
+.kb-danger-title {
+  color: var(--mantine-color-red-text);
+  font-size: var(--mantine-font-size-sm);
+  margin-bottom: 6px;
+}
+
+.kb-related-threshold {
+  max-width: 420px;
+}
+
+.kb-mono-input input {
+  font-family: var(--mantine-font-family-monospace);
+}
+
+.kb-member,
+.kb-column-row {
+  min-height: 36px;
+}
+
+/* The document editor (RichEditor.jsx): ProseMirror's own rules, which Tiptap would add in a
+   <style> the page's Content-Security-Policy refuses. */
+
+.ProseMirror {
+  position: relative;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0;
+  outline: none;
+}
+
+.ProseMirror [contenteditable='false'] {
+  white-space: normal;
+}
+
+.ProseMirror [contenteditable='false'] [contenteditable='true'] {
+  white-space: pre-wrap;
+}
+
+.ProseMirror pre {
+  white-space: pre-wrap;
+}
+
+img.ProseMirror-separator {
+  display: inline !important;
+  border: none !important;
+  margin: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.ProseMirror-gapcursor {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  margin: 0;
+}
+
+.ProseMirror-gapcursor::after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: -2px;
+  width: 20px;
+  border-top: 1px solid var(--mantine-color-text);
+}
+
+.ProseMirror-focused .ProseMirror-gapcursor {
+  display: block;
+}
+
+.ProseMirror-hideselection *::selection {
+  background: transparent;
+}
+
+.ProseMirror-hideselection * {
+  caret-color: transparent;
+}
+
+.kb-rte .ProseMirror {
+  flex: 1;
+  min-height: 240px;
+  padding: 10px 16px 40px;
+}
+
+.kb-rte ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 4px;
+}
+
+.kb-rte ul[data-type='taskList'] li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.kb-rte ul[data-type='taskList'] li > label {
+  margin-top: 3px;
+  flex: none;
+}
+
+.kb-rte ul[data-type='taskList'] li > div {
+  flex: 1;
+}
+
+.kb-rte table {
+  border-collapse: collapse;
+  margin: 8px 0;
+}
+
+.kb-rte th,
+.kb-rte td {
+  border: 1px solid var(--mantine-color-default-border);
+  padding: 4px 10px;
+  min-width: 60px;
+  vertical-align: top;
+}
+
+.kb-rte .selectedCell {
+  background: var(--mantine-primary-color-light);
+}
+
+/* The vault */
+
+.kb-vault {
+  max-width: 900px;
+  padding-bottom: 60px;
+}
+
+.kb-vault-panel {
+  max-width: 820px;
+}
+
+.kb-env-name {
+  width: 220px;
+  flex: none;
+}
+
+.kb-env-mask input {
+  cursor: pointer;
+  color: var(--mantine-color-dimmed);
+  letter-spacing: 0.1em;
+}
+
+.kb-file-name {
+  justify-content: flex-start;
+}
+
+.kb-file-name .mantine-Button-inner {
+  justify-content: flex-start;
+}
+
+@container (max-width: 560px) {
+  .kb-env-row {
+    flex-wrap: wrap;
+  }
+
+  .kb-env-name {
+    width: 100%;
+  }
+}
+
+/* The schedule */
+
+.kb-schedule {
+  padding-block: 8px 40px;
+}
+
+/* A document */
+
+/* The document fills the window's height below the bar: its editor takes what the name and
+   the toolbar leave, and grows on with a longer text. */
+.kb-doc {
+  max-width: 920px;
+  min-height: calc(100dvh - var(--kb-header));
+  display: flex;
+  flex-direction: column;
+  padding-block: 18px 16px;
+}
+
+.kb-doc-editor,
+.kb-doc-editor > .kb-rte,
+.kb-rte .mantine-RichTextEditor-Typography,
+.kb-rte .mantine-RichTextEditor-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.kb-doc-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.kb-doc-name input {
+  font-size: 22px;
+  font-weight: 700;
+  height: auto;
+  line-height: 1.25;
+}
+
+.kb-doc-status {
+  white-space: nowrap;
+}
+
+@container (max-width: 520px) {
+  .kb-doc-head {
+    flex-wrap: wrap;
+  }
+
+  .kb-doc-name {
+    flex-basis: 100%;
+  }
+}
+
+.kb-doc-meta {
+  margin-top: 2px;
+}
+
+/* An entity's page (MI-86): a document's head, with its kind beside its name and its line under
+   them; then its fields and its links as rows, and its text. */
+.kb-entity-kind {
+  flex: none;
+  width: 160px;
+  margin: 0;
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-sm);
+}
+
+.kb-entity-kind input {
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-sm);
+  text-align: right;
+}
+
+p.kb-entity-kind {
+  width: auto;
+}
+
+.kb-entity-line {
+  margin: 2px 0 0;
+}
+
+.kb-entity-section {
+  margin-top: 22px;
+}
+
+.kb-entity-row {
+  padding: 8px 10px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.kb-entity-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Its editor comes under the fields and the links: as tall as a text needs, not the window's rest. */
+.kb-entity-editor {
+  min-height: 320px;
+}
+
+/* The Graph tab of Entities (MI-142), on a wide screen alone: the drawing fills the room under the
+   tabs, and what sits on it is laid over its corners (the entity in focus top left, the kinds bottom
+   left, how to move it bottom right) with the tooltip by the pointer, which web/EntityGraph.jsx
+   moves. Its canvas is three.js's (web/graph3d.js), sized here. */
+.kb-graph {
+  position: relative;
+  height: max(440px, calc(100vh - var(--kb-header) - 250px));
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  background: radial-gradient(circle at 50% 40%, var(--mantine-color-white), var(--mantine-color-gray-1));
+  overflow: hidden;
+}
+
+[data-mantine-color-scheme='dark'] .kb-graph {
+  background: radial-gradient(circle at 50% 40%, var(--mantine-color-dark-6), var(--mantine-color-dark-8));
+}
+
+.kb-graph-host,
+.kb-graph-cover {
+  position: absolute;
+  inset: 0;
+}
+
+.kb-graph-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.kb-graph-canvas:active {
+  cursor: grabbing;
+}
+
+.kb-graph-canvas[data-hover='node'] {
+  cursor: pointer;
+}
+
+.kb-graph-focus {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 300px;
+  max-width: calc(100% - 24px);
+}
+
+.kb-graph-legend {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-height: 40%;
+  overflow: auto;
+  padding: 8px 10px;
+  border-radius: var(--mantine-radius-md);
+  background: color-mix(in srgb, var(--mantine-color-body) 85%, transparent);
+}
+
+.kb-graph-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  max-width: 340px;
+  text-align: right;
+  pointer-events: none;
+}
+
+.kb-graph-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  max-width: 320px;
+  pointer-events: none;
+}
+
+.kb-graph-tip[data-shown='false'] {
+  display: none;
+}
+
+/* A kind's colour: the spheres take the same shade of Mantine's colour (6, and 5 in the dark). */
+.kb-graph-dot {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--kb-dot, var(--mantine-color-gray-6));
+}
+
+[data-mantine-color-scheme='dark'] .kb-graph-dot {
+  background: var(--kb-dot-dark, var(--mantine-color-gray-5));
+}
+
+.kb-graph-dot[data-colour='blue'] {
+  --kb-dot: var(--mantine-color-blue-6);
+  --kb-dot-dark: var(--mantine-color-blue-5);
+}
+
+.kb-graph-dot[data-colour='teal'] {
+  --kb-dot: var(--mantine-color-teal-6);
+  --kb-dot-dark: var(--mantine-color-teal-5);
+}
+
+.kb-graph-dot[data-colour='grape'] {
+  --kb-dot: var(--mantine-color-grape-6);
+  --kb-dot-dark: var(--mantine-color-grape-5);
+}
+
+.kb-graph-dot[data-colour='orange'] {
+  --kb-dot: var(--mantine-color-orange-6);
+  --kb-dot-dark: var(--mantine-color-orange-5);
+}
+
+.kb-graph-dot[data-colour='cyan'] {
+  --kb-dot: var(--mantine-color-cyan-6);
+  --kb-dot-dark: var(--mantine-color-cyan-5);
+}
+
+.kb-graph-dot[data-colour='pink'] {
+  --kb-dot: var(--mantine-color-pink-6);
+  --kb-dot-dark: var(--mantine-color-pink-5);
+}
+
+.kb-graph-dot[data-colour='lime'] {
+  --kb-dot: var(--mantine-color-lime-6);
+  --kb-dot-dark: var(--mantine-color-lime-5);
+}
+
+.kb-graph-dot[data-colour='violet'] {
+  --kb-dot: var(--mantine-color-violet-6);
+  --kb-dot-dark: var(--mantine-color-violet-5);
+}
+
+.kb-graph-dot[data-colour='red'] {
+  --kb-dot: var(--mantine-color-red-6);
+  --kb-dot-dark: var(--mantine-color-red-5);
+}
+
+.kb-graph-dot[data-colour='yellow'] {
+  --kb-dot: var(--mantine-color-yellow-6);
+  --kb-dot-dark: var(--mantine-color-yellow-5);
+}
+
+.kb-graph-dot[data-colour='indigo'] {
+  --kb-dot: var(--mantine-color-indigo-6);
+  --kb-dot-dark: var(--mantine-color-indigo-5);
+}
+
+.kb-graph-dot[data-colour='green'] {
+  --kb-dot: var(--mantine-color-green-6);
+  --kb-dot-dark: var(--mantine-color-green-5);
+}
+
+.kb-graph-dot[data-colour='gray'] {
+  --kb-dot: var(--mantine-color-gray-6);
+  --kb-dot-dark: var(--mantine-color-gray-5);
+}
+
+/* The Map (MI-177): a decision's dot is a diamond, as its gem; a halo as on the Map, strong when it is
+   whole in the memory and faint when it is named there past the budget; what fades, faded. */
+.kb-graph-dot[data-shape='decision'] {
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.85);
+}
+
+.kb-graph-dot[data-halo='whole'] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kb-dot) 40%, transparent);
+}
+
+.kb-graph-dot[data-halo='name'] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kb-dot) 16%, transparent);
+}
+
+[data-mantine-color-scheme='dark'] .kb-graph-dot[data-halo='whole'] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kb-dot-dark) 45%, transparent);
+}
+
+[data-mantine-color-scheme='dark'] .kb-graph-dot[data-halo='name'] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kb-dot-dark) 20%, transparent);
+}
+
+.kb-graph-dot[data-faded] {
+  opacity: 0.3;
+}
+
+/* Its icon in the menu, in the Map's own colour (MapView.jsx, MAP_COLOUR), active or not. */
+.kb-nav .kb-map-icon {
+  color: var(--mantine-color-violet-6);
+}
+
+[data-mantine-color-scheme='dark'] .kb-nav .kb-map-icon {
+  color: var(--mantine-color-violet-4);
+}
+
+/* What reaches an agent, over the drawing's top right corner, scrolled within it. */
+.kb-map-panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 300px;
+  max-height: calc(100% - 56px);
+  overflow: auto;
+}
+
+/* The Map's drawing takes more of the window: it is the whole page. */
+.kb-map-graph {
+  height: max(480px, calc(100vh - var(--kb-header) - 190px));
+}
+
+@container (max-width: 520px) {
+  .kb-entity-kind {
+    width: auto;
+    flex: 1;
+  }
+
+  .kb-entity-kind input {
+    text-align: left;
+  }
+}
+
+/* A summary in the memory says what it was written from (summaries.jsx). */
+.kb-summary-note {
+  margin-top: 6px;
+  color: var(--mantine-color-dimmed);
+}
+
+.kb-doc-body,
+.kb-card-body {
+  overflow-wrap: anywhere;
+}
+
+.kb-doc-body table,
+.kb-card-body table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+
+.kb-doc-body th,
+.kb-doc-body td,
+.kb-card-body th,
+.kb-card-body td {
+  border: 1px solid var(--mantine-color-default-border);
+  padding: 4px 10px;
+}
+
+.kb-doc-body .align-center,
+.kb-card-body .align-center {
+  text-align: center;
+}
+
+.kb-doc-body .align-right,
+.kb-card-body .align-right {
+  text-align: right;
+}
+
+.kb-doc-body li:has(> .box) {
+  list-style: none;
+  margin-left: -1.1em;
+}
+
+/* Decisions (ADRs), and the other pages of lists and their grids (Agents, Skills, Reviews):
+   as wide as Reviews. What is there to read stays narrow: a decision's or a skill's own page,
+   and the Memory page, its documents opened in place. */
+.kb-adrs {
+  max-width: 1280px;
+  padding-bottom: 60px;
+}
+
+.kb-adr,
+.kb-adrs.kb-memory {
+  max-width: 920px;
+  padding-bottom: 60px;
+}
+
+.kb-adr {
+  padding-top: 18px;
+}
+
+.kb-adr-row {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.kb-adr-row:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+/* A line of the Dashboard's Confirm the advice: a decision, and for one accepted, whether it needs cards. */
+.kb-confirm-row {
+  padding: 8px 12px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.kb-adr-row:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 1px;
+}
+
+/* What no longer stands (or is closed) reads quieter than what does. */
+.kb-adr-row[data-status='rejected'],
+.kb-adr-row[data-status='superseded'],
+.kb-adr-row[data-status='closed'] {
+  opacity: 0.7;
+}
+
+/* The page's grids (grid.jsx, mantine-datatable). A row that opens says so; its first cell is a
+   button, to reach it by the keyboard, that looks like the text it holds. */
+.kb-grid-opens {
+  cursor: pointer;
+}
+
+.kb-grid-open {
+  display: block;
+  text-align: left;
+}
+
+/* A badge in a narrow grid keeps its word whole: the text beside it wraps instead. */
+.kb-grid .mantine-Badge-root {
+  min-width: max-content;
+}
+
+.kb-grid-open:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+  border-radius: var(--mantine-radius-xs);
+}
+
+.kb-grid td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* What no longer stands reads quieter, as the rows before the grids did. */
+.kb-grid tr[data-status='rejected'],
+.kb-grid tr[data-status='superseded'] {
+  opacity: 0.7;
+}
+
+.kb-adr-grid {
+  margin-top: var(--mantine-spacing-sm);
+}
+
+.kb-adr-title {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.kb-adr-body {
+  overflow-wrap: anywhere;
+}
+
+.kb-adr-editor > .kb-rte {
+  min-height: 320px;
+}
+
+.kb-adr-version {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+/* Code reviews */
+
+.kb-mono {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+.kb-review-summary {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* The findings picked stay in sight while the list scrolls under them. */
+.kb-review-selection {
+  position: sticky;
+  top: calc(var(--kb-header) + 8px);
+  z-index: 2;
+  background: var(--mantine-color-body);
+}
+
+.kb-finding[data-status='rejected'],
+.kb-finding[data-status='resolved'] {
+  opacity: 0.75;
+}
+
+.kb-finding-number {
+  line-height: 20px;
+}
+
+.kb-finding-title {
+  overflow-wrap: anywhere;
+}
+
+.kb-finding-body {
+  margin-top: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* A skill's steps, edited as Markdown (SkillsView.jsx). */
+.kb-skill-body textarea {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 13px;
+}
+
+.kb-findings {
+  margin-top: var(--mantine-spacing-xs);
+}
+
+/* Code reviews → Findings (MI-128): the filters one under the other in a column on the table's
+   left, which stays in sight as the table scrolls; narrower, they go above it, side by side. */
+.kb-findings-body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mantine-spacing-lg);
+}
+
+/* The filters, and the figures above the table, each in a box like the grid's (its border and
+   corners), a shade darker than its striped rows. */
+.kb-findings-body .kb-findings-filters,
+.kb-findings-main .kb-findings-summary {
+  padding: var(--mantine-spacing-sm);
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-gray-1);
+}
+
+:root[data-mantine-color-scheme='dark'] .kb-findings-body .kb-findings-filters,
+:root[data-mantine-color-scheme='dark'] .kb-findings-main .kb-findings-summary {
+  background: var(--mantine-color-dark-7);
+}
+
+.kb-findings-body .kb-findings-filters {
+  flex: none;
+  width: 240px;
+  position: sticky;
+  top: var(--mantine-spacing-md);
+}
+
+.kb-findings-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.kb-findings-clear {
+  align-self: flex-start;
+}
+
+/* On a phone the filters fold behind a button (MI-140): the findings come first. */
+.kb-findings-toggle {
+  display: none;
+  align-self: flex-start;
+}
+
+@media (max-width: 48em) {
+  .kb-findings-toggle {
+    display: inline-flex;
+  }
+
+  .kb-findings-body .kb-findings-filters[data-folded] {
+    display: none;
+  }
+}
+
+@container (max-width: 720px) {
+  .kb-findings-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kb-findings-body .kb-findings-filters {
+    position: static;
+    width: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    align-items: end;
+  }
+}
+
+.kb-finding-details {
+  padding: 4px var(--mantine-spacing-sm) 10px;
+}
+
+.kb-finding-row[data-status='resolved'],
+.kb-finding-row[data-status='rejected'] {
+  opacity: 0.75;
+}
+
+.kb-finding-open {
+  text-align: start;
+}
+
+.kb-finding-chevron {
+  margin-top: 4px;
+}
+
+.kb-nowrap {
+  white-space: nowrap;
+}
+
+.kb-set-aside {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.kb-finding-opinions {
+  padding: 6px 10px;
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-default-hover);
+}
+
+.kb-finding-advice {
+  padding: 6px 8px;
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-violet-light);
+}
+
+/* Signing in (AuthView.jsx), in the middle of the page, without the sidebar. */
+.kb-auth {
+  display: flex;
+  justify-content: center;
+  padding: 56px 0;
+}
+
+.kb-auth-card {
+  width: min(400px, 100%);
+}
+
+.kb-code-line {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.kb-user[data-active] {
+  background: var(--mantine-primary-color-light);
+}
+
+/* A change's signature (web/signature.jsx): the board's part, then the agent's word. */
+.kb-sig-section + .kb-sig-section {
+  margin-top: var(--mantine-spacing-sm);
+  padding-top: var(--mantine-spacing-xs);
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.kb-sig {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--mantine-spacing-sm);
+  row-gap: 2px;
+  margin: 0;
+  font-size: var(--mantine-font-size-xs);
+}
+
+.kb-sig dt {
+  color: var(--mantine-color-dimmed);
+}
+
+.kb-sig dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The Decisions page's tree of categories (AdrCategories.jsx, MI-93): a column on the grid's left,
+   which stays in sight as the grid scrolls. On a phone a select above the grid takes its place. */
+.kb-adrs-body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mantine-spacing-lg);
+}
+
+.kb-adrs-list {
+  flex: 1;
+  min-width: 0;
+}
+
+.kb-adr-tree {
+  flex: none;
+  width: 280px;
+  margin-top: var(--mantine-spacing-sm);
+  position: sticky;
+  top: var(--mantine-spacing-md);
+}
+
+/* Narrower, the column gives the width back to the grid rather than squeezing its table (MI-96). */
+@container (max-width: 1040px) {
+  .kb-adr-tree {
+    width: 240px;
+  }
+}
+
+.kb-adr-tree-head {
+  padding: 0 4px 6px 10px;
+}
+
+.kb-adr-tree-empty {
+  padding: 6px 10px;
+}
+
+.kb-adr-category {
+  padding-block: 5px;
+  font-size: var(--mantine-font-size-sm);
+}
+
+.kb-adr-category-select {
+  width: 240px;
+}
+
+/* The ADR list's filter: on a phone it scrolls rather than squeezing its labels. */
+.kb-adr-filter {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Account → Theme (AccountView.jsx): one card a theme, the chosen one outlined. */
+.kb-theme {
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  padding: 10px 12px;
+  background: var(--mantine-color-body);
+}
+
+.kb-theme:hover {
+  border-color: var(--mantine-color-dimmed);
+}
+
+.kb-theme[data-active] {
+  border-color: var(--mantine-primary-color-filled);
+  box-shadow: 0 0 0 1px var(--mantine-primary-color-filled);
+}
+
+@container (max-width: 560px) {
+  .kb-themes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The Agents page (AgentsView.jsx): a session's cards open below it. */
+.kb-agent-cards {
+  padding: 4px var(--mantine-spacing-sm) 8px;
+}
+
+/* The Memory page (MemoryView.jsx): what an agent gets of the project, each thing it reads opened
+   in place, as the agent reads it. */
+.kb-memory-head {
+  padding: 8px 12px;
+}
+
+.kb-memory-toggle {
+  min-width: 0;
+}
+
+.kb-memory-toggle:disabled {
+  cursor: default;
+}
+
+.kb-memory-chevron {
+  width: 14px;
+  display: flex;
+  color: var(--mantine-color-dimmed);
+}
+
+.kb-memory-icon {
+  display: flex;
+  color: var(--mantine-color-dimmed);
+}
+
+.kb-memory-title {
+  overflow-wrap: anywhere;
+}
+
+.kb-memory-text {
+  padding: 8px 12px 12px;
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.kb-memory-raw {
+  max-height: 480px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.kb-memory-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.kb-memory-swatch[data-color='rules'] {
+  background: var(--mantine-color-gray-6);
+}
+
+.kb-memory-swatch[data-color='glance'] {
+  background: var(--mantine-color-gray-4);
+}
+
+.kb-memory-swatch[data-color='memory'] {
+  background: var(--mantine-color-primary-filled);
+}
+
+/* The memory's budget: each item in it a part of the bar, a thin line between two. */
+.kb-budget-part + .kb-budget-part {
+  border-left: 2px solid var(--mantine-color-body);
+}
+.kb-memory-budget {
+  width: min(100%, 420px);
+}
+
+/* The memory's changes (MemoryChanges.jsx): one new since the user last looked is edged in the
+   theme's colour; a change's lines, removed and added, with a few unchanged ones around them. */
+.kb-memory-item[data-new] {
+  border-color: var(--mantine-primary-color-filled);
+}
+/* Its words take the line, and what is beside them goes under them when the two do not fit. */
+.kb-change-head > .kb-memory-toggle {
+  min-width: min(100%, 18rem);
+}
+.kb-change-tail {
+  margin-left: auto;
+}
+.kb-diff-count {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.kb-diff-count [data-op='add'] {
+  color: var(--mantine-color-teal-text);
+}
+.kb-diff-count [data-op='del'] {
+  color: var(--mantine-color-red-text);
+}
+.kb-diff {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: var(--mantine-font-size-xs);
+  line-height: 1.6;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-sm);
+  overflow: hidden;
+}
+.kb-diff-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0 var(--mantine-spacing-xs);
+}
+.kb-diff-line[data-op='add'] {
+  background: var(--mantine-color-teal-light);
+}
+.kb-diff-line[data-op='del'] {
+  background: var(--mantine-color-red-light);
+}
+.kb-diff-op {
+  display: inline-block;
+  width: 2ch;
+  color: var(--mantine-color-dimmed);
+  user-select: none;
+}
+.kb-diff-gap {
+  padding: 2px var(--mantine-spacing-xs);
+  font-family: var(--mantine-font-family);
+  color: var(--mantine-color-dimmed);
+  background: var(--mantine-color-default-hover);
+}
+
+/* The Dashboard (DashboardView.jsx): how work moves through the project, a tile for each step
+   (DashboardFlow.jsx) and between them what happens along the way; then a box for each kind of
+   what waits on the user. */
+.kb-dash {
+  max-width: 1360px;
+  padding-bottom: 60px;
+}
+
+.kb-flow {
+  display: grid;
+  gap: 6px;
+}
+
+.kb-flow-lane {
+  font-size: var(--mantine-font-size-xs);
+  font-weight: 600;
+  color: var(--mantine-color-dimmed);
+}
+
+.kb-flow-lane:not(:first-child) {
+  margin-top: 8px;
+}
+
+/* A row of steps with an arrow between each two: In progress is the fifth column, and Waiting
+   hangs under it, the loop between them on the row between. */
+.kb-flow-row {
+  display: grid;
+  gap: 6px 4px;
+  align-items: stretch;
+}
+
+.kb-flow-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr) auto) minmax(0, 1fr);
+}
+
+.kb-flow-decisions {
+  grid-template-columns: repeat(2, minmax(0, 1fr) auto) minmax(0, 1fr);
+}
+
+/* Its steps on the second row; on the first, above Accepted decisions, the way back up to the cards (MI-97). */
+.kb-flow-decisions > :not(.kb-flow-back) {
+  grid-row: 2;
+}
+
+.kb-flow-back {
+  grid-row: 1;
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 6px;
+  border-radius: var(--mantine-radius-sm);
+  color: var(--mantine-color-dimmed);
+  font-size: 11px;
+}
+
+.kb-flow-back:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+.kb-flow-back:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+
+.kb-flow-back-count {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--mantine-color-text);
+  white-space: nowrap;
+}
+
+.kb-flow-loop {
+  grid-row: 2;
+  grid-column: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--mantine-color-dimmed);
+  font-size: 11px;
+}
+
+.kb-flow-step[data-step='waiting'] {
+  grid-row: 3;
+  grid-column: 5;
+}
+
+/* Each step, a button to its page. */
+.kb-flow-step {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-body);
+}
+
+.kb-flow-step:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+.kb-flow-step:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+
+/* A step of the user's with something waiting at it, in the theme's colour, as the page marks it elsewhere. */
+.kb-flow-step[data-waits] {
+  border-color: var(--mantine-primary-color-filled);
+  background: var(--mantine-primary-color-light);
+}
+
+.kb-flow-step[data-waits]:hover {
+  background: var(--mantine-primary-color-light-hover);
+}
+
+.kb-flow-head {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kb-flow-count {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.kb-flow-name {
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+}
+
+.kb-flow-step[data-waits] .kb-flow-count,
+.kb-flow-step[data-waits] .kb-flow-name {
+  color: var(--mantine-primary-color-light-color);
+}
+
+.kb-flow-about {
+  font-size: var(--mantine-font-size-xs);
+  color: var(--mantine-color-dimmed);
+}
+
+/* A slim step: its count beside its name. */
+.kb-flow-step[data-slim] {
+  padding-block: 6px;
+}
+
+.kb-flow-step[data-slim] .kb-flow-head {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.kb-flow-step[data-slim] .kb-flow-count {
+  font-size: 18px;
+}
+
+.kb-flow-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  color: var(--mantine-color-dimmed);
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.kb-flow-own {
+  margin-top: 4px;
+}
+
+/* Narrower, the arrows alone (their words on hover). */
+@media (max-width: 75em) {
+  .kb-flow-arrow {
+    width: auto;
+  }
+
+  .kb-flow-arrow .kb-flow-says {
+    display: none;
+  }
+}
+
+/* A phone stacks the steps, each slim, Waiting after In progress, each arrow pointing down with its words beside it. */
+@media (max-width: 36em) {
+  .kb-flow-cards,
+  .kb-flow-decisions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kb-flow-loop,
+  .kb-flow-step[data-step='waiting'],
+  .kb-flow-decisions > :not(.kb-flow-back),
+  .kb-flow-back {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  /* Under Accepted decisions, as Waiting hangs under In progress. */
+  .kb-flow-back {
+    margin-left: 24px;
+  }
+
+  .kb-flow-step[data-step='waiting'] {
+    margin-left: 24px;
+  }
+
+  .kb-flow-loop {
+    justify-content: flex-start;
+    padding-left: 24px;
+  }
+
+  .kb-flow-step {
+    padding-block: 8px;
+  }
+
+  .kb-flow-head {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .kb-flow-count {
+    font-size: 20px;
+  }
+
+  .kb-flow-arrow {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+    padding-left: 12px;
+  }
+
+  .kb-flow-arrow .kb-flow-says {
+    display: inline;
+  }
+
+  .kb-flow-arrow svg {
+    transform: rotate(90deg);
+  }
+}
+
+/* The search (web/Search.jsx): Spotlight's results, each kind under its heading, a line of text
+   under each where the words are. On a selected result Spotlight sets the description's colour. */
+.kb-search-action {
+  padding-block: 8px;
+}
+
+.kb-search-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.kb-search-title {
+  min-width: 0;
+}
+
+.kb-search-icon {
+  margin-top: 2px;
+}
+
+.kb-search-icon,
+.kb-search-dim {
+  color: var(--action-description-color, var(--mantine-color-dimmed));
+  opacity: var(--action-description-opacity, 1);
+}
+
+.kb-search-more {
+  padding: 4px var(--mantine-spacing-md) 6px calc(var(--mantine-spacing-md) + 30px);
+}
+
+/* The Dashboard's Insights (InsightsView.jsx): a table for each section, a period beside another. */
+.kb-insights-table .kb-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.kb-insights-table td:first-child {
+  width: 50%;
+}
+
+.kb-insights-change {
+  color: var(--mantine-color-dimmed);
+}
+
+.kb-insights-range {
+  min-width: 220px;
+}
+
+/* By model, as wide as its columns need: it scrolls sideways where the page is narrower. */
+.kb-insights-scroll {
+  overflow-x: auto;
+}
+
+.kb-insights-models {
+  min-width: 640px;
+}
+
+@media (max-width: 36em) {
+  .kb-insights-table {
+    font-size: var(--mantine-font-size-xs);
+  }
+
+  .kb-insights-table td:first-child {
+    width: auto;
+  }
+}
+
+/* The legend of a card's icons (MI-51). */
+.kb-legend-icon {
+  margin-top: 1px;
+  color: var(--mantine-color-dimmed);
+}
+
+/* A card shown on its board from elsewhere (MI-52), marked a moment. */
+.kb-card[data-found] {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+
+/* The flow as a strip, once a project has work (MI-48): each step's number and name. */
+.kb-flow-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.kb-flow-chip {
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-xl);
+  padding: 2px 10px;
+  font-size: var(--mantine-font-size-xs);
+  color: var(--mantine-color-dimmed);
+  white-space: nowrap;
+}
+
+.kb-flow-chip:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+.kb-flow-chip:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 1px;
+}
+
+.kb-flow-chip-count {
+  font-weight: 700;
+  color: var(--mantine-color-text);
+}
+
+.kb-flow-chip[data-waits] {
+  border-color: var(--mantine-primary-color-light-color);
+  color: var(--mantine-primary-color-light-color);
+}
+
+.kb-flow-chip[data-waits] .kb-flow-chip-count {
+  color: var(--mantine-primary-color-light-color);
+}
+
+/* What waits on the user, one queue (MI-48): its kind, its card or decision and why now, its action. */
+.kb-queue {
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden;
+}
+
+.kb-queue-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+.kb-queue-line + .kb-queue-line {
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.kb-queue-kind {
+  flex: none;
+  width: 76px;
+}
+
+.kb-queue-main {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.kb-queue-main:hover .kb-grow {
+  text-decoration: underline;
+}
+
+.kb-queue-main:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+
+.kb-queue-actions {
+  flex: none;
+}
+
+@media (max-width: 48em) {
+  .kb-queue-line {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .kb-queue-kind {
+    width: auto;
+  }
+
+  .kb-queue-main {
+    flex-basis: calc(100% - 90px);
+  }
+
+  .kb-queue-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* The first hour's checklist on the Dashboard (MI-46). */
+.kb-start-step[data-done] {
+  opacity: 0.7;
+}
+
+/* A signature on a row of many, its time or author the trigger rather than a badge (MI-50). */
+.kb-sign-quiet {
+  font: inherit;
+  color: inherit;
+  border-radius: var(--mantine-radius-xs);
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.kb-sign-quiet:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 1px;
+}
+
+/* What a page or section is, behind a ? beside its title (MI-50). */
+.kb-explain {
+  flex: none;
+}
+
+.kb-settings-link {
+  vertical-align: baseline;
+}
+
+/* Insights' questions (MI-54): a figure each, with its n and its line over the period. */
+.kb-questions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.kb-question {
+  display: block;
+  padding: 12px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.kb-question:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+.kb-question:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+
+.kb-question[data-question='reading'] {
+  border-color: var(--mantine-primary-color-light-color);
+}
+
+.kb-question-figure {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kb-spark {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  color: var(--mantine-primary-color-filled);
+}
+
+.kb-spark-empty {
+  height: 28px;
+}
+
+/* On a phone a question's line goes under its figure, on the whole width (MI-141). */
+@media (max-width: 48em) {
+  .kb-question-line {
+    flex-wrap: wrap;
+  }
+
+  .kb-question-line .kb-spark {
+    flex: 1 1 100%;
+  }
+}
+
+/* Diagrams in Markdown (MI-68, web/diagrams.js): drawn as an SVG image, fitted to the text's width;
+   a click shows one at its own size, to scroll across. Drawn first in a hidden page off the screen. */
+.kb-diagram {
+  margin: var(--mantine-spacing-sm) 0;
+  overflow-x: auto;
+}
+
+.kb-diagram img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.kb-diagram[data-full] img {
+  max-width: none;
+  cursor: zoom-out;
+}
+
+.kb-diagram-frame {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 1600px;
+  height: 900px;
+  border: 0;
+  visibility: hidden;
+}
+
+/* A document's and a decision's head bar stays in sight as the page scrolls (MI-69), the editor's
+   toolbar under it (web/sticky.js gives its height). */
+.kb-doc-head,
+.kb-adr-head {
+  position: sticky;
+  top: var(--kb-header);
+  z-index: 5;
+  padding-block: 8px;
+  background: var(--kb-ground);
+}
+
+[data-mantine-color-scheme='dark'] :is(.kb-doc-head, .kb-adr-head) {
+  background: var(--kb-ground-dark);
+}
+
+/* The editor's Markdown, written as it is (MI-69); the rich text hidden meanwhile. */
+.kb-rte-source textarea {
+  border: 0;
+  border-radius: 0;
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.kb-rte-hidden {
+  display: none;
+}
+
+/* Whose move it is (MI-101, web/NextMove.jsx): a card's, an ADR's or a review's steps, the one it is
+   at, and the next move; the user's in the primary colour, as the Dashboard's steps that wait on them.
+   A phone shows the line alone. */
+.kb-next {
+  margin: var(--mantine-spacing-sm) 0;
+  padding: 6px 10px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-sm);
+}
+
+.kb-next[data-you] {
+  border-color: var(--mantine-primary-color-filled);
+  background: var(--mantine-primary-color-light);
+}
+
+.kb-next-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+  font-size: var(--mantine-font-size-xs);
+  color: var(--mantine-color-dimmed);
+}
+
+.kb-next-step + .kb-next-step::before {
+  content: '→';
+  margin: 0 6px;
+  color: var(--mantine-color-dimmed);
+}
+
+.kb-next-step[data-you] {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.kb-next-step[data-at] {
+  font-weight: 700;
+  color: var(--mantine-color-text);
+}
+
+.kb-next[data-you] .kb-next-step[data-at],
+.kb-next[data-you] .kb-next-who {
+  color: var(--mantine-primary-color-light-color);
+}
+
+.kb-next-who {
+  font-weight: 600;
+}
+
+@media (max-width: 48em) {
+  .kb-next-steps {
+    display: none;
+  }
+}
+
+/* A grid's header and foot stay in sight as the page scrolls (MI-105, web/grid.jsx): the header under
+   the page's bar, the foot at the window's bottom. Nothing between them and the page may scroll or
+   clip, or they would stick to it instead: mantine-datatable's root and its scroll area (whose
+   viewport sets its overflow inline, hence !important). */
+.kb-grid,
+.kb-grid .mantine-datatable-scroll-area,
+.kb-grid [data-scrollarea-viewport] {
+  overflow: visible !important;
+}
+
+.kb-grid .mantine-datatable-header {
+  top: var(--kb-header);
+}
+
+.kb-grid .mantine-datatable-header th {
+  background: var(--kb-grid-head);
+}
+
+/* The foot: how many records the grid shows, on the right, in the header's colour, joined to the grid. */
+.kb-grid-box {
+  --kb-grid-head: var(--mantine-color-gray-1);
+}
+
+:root[data-mantine-color-scheme='dark'] .kb-grid-box {
+  --kb-grid-head: var(--mantine-color-dark-6);
+}
+
+.kb-grid-box .kb-grid {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.kb-grid-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  margin-top: -1px;
+  padding: 6px 12px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--mantine-color-text);
+  background: var(--kb-grid-head);
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 0 0 var(--mantine-radius-md) var(--mantine-radius-md);
+}
+
+/* The work going on at once (MI-109): each held card on a line, its session, branch and pull request. */
+.kb-working {
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  padding: 10px 12px;
+}
+.kb-working-line {
+  min-width: 0;
+}
+.kb-working-who {
+  max-width: 16rem;
+  flex: none;
+}
+.kb-branch {
+  min-width: 0;
+  max-width: 14rem;
+  flex: none;
+  color: var(--mantine-color-dimmed);
+}
+.kb-pull-badge {
+  cursor: pointer;
+  text-transform: none;
+}
+@media (max-width: 48em) {
+  .kb-working-line {
+    flex-wrap: wrap;
+  }
+  .kb-working-line > .kb-grow {
+    flex-basis: 100%;
+  }
+  .kb-working-who {
+    max-width: 60%;
+  }
+}
+
+/* The queue's line says what it holds up and how long it waited (MI-111). */
+.kb-queue-meta {
+  min-width: 0;
+}
+.kb-sort-proposed .mantine-Checkbox-root {
+  flex: none;
+}
+
+/* A page's tabs on a phone (MI-137): one line that scrolls sideways, never two or three rows; the
+   active one is brought into view by web/tabs.js. The list's line is drawn as an inset shadow, which
+   stays put while the tabs scroll (Mantine's ::before would scroll away with them). The sidebar's
+   two tabs share its width and are left as they are. */
+@media (max-width: 48em) {
+  .mantine-Tabs-root:not([data-orientation='vertical']) > .mantine-Tabs-list:not([data-grow]) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .mantine-Tabs-root:not([data-orientation='vertical']) > .mantine-Tabs-list:not([data-grow])::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mantine-Tabs-root[data-variant='default']:not([data-orientation='vertical']) > .mantine-Tabs-list:not([data-grow]) {
+    box-shadow: inset 0 calc(-0.125rem * var(--mantine-scale)) 0 var(--tab-border-color);
+  }
+
+  .mantine-Tabs-root[data-variant='default']:not([data-orientation='vertical']) > .mantine-Tabs-list:not([data-grow])::before {
+    display: none;
+  }
+
+  .mantine-Tabs-root:not([data-orientation='vertical']) > .mantine-Tabs-list:not([data-grow]) > .mantine-Tabs-tab {
+    flex: none;
+  }
+}
+
+/* A grid on a phone (MI-138, web/grid.jsx): each record a card, its title on the whole width, its
+   other cells in a line below; a select sorts them. The page never scrolls sideways. */
+.kb-grid-sort {
+  margin-bottom: var(--mantine-spacing-xs);
+}
+
+.kb-grid-cards {
+  border: 1px solid var(--mantine-color-default-border);
+  border-bottom: none;
+  border-radius: var(--mantine-radius-md) var(--mantine-radius-md) 0 0;
+  overflow: hidden;
+}
+
+.kb-grid-card {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+  font-size: var(--mantine-font-size-sm);
+  min-width: 0;
+}
+
+.kb-grid-card:nth-child(even of .kb-grid-card) {
+  background: var(--kb-grid-head);
+}
+
+.kb-grid-card-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.kb-grid-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 6px;
+  min-width: 0;
+}
+
+.kb-grid-card-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.kb-grid-card-label {
+  color: var(--mantine-color-dimmed);
+  font-size: var(--mantine-font-size-xs);
+}
+
+.kb-grid-card-expansion {
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.kb-grid-cards-box .kb-grid-foot {
+  margin-top: 0;
+}
+
+/* Insights' tables of figures on a phone (MI-138): each figure a row of its own, its label on the
+   whole width above its values, the periods' headers over the values' columns. */
+@media (max-width: 48em) {
+  .kb-insights-table:not(.kb-insights-models) thead tr,
+  .kb-insights-table:not(.kb-insights-models) tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .kb-insights-table:not(.kb-insights-models) thead th:first-child {
+    display: none;
+  }
+
+  .kb-insights-table:not(.kb-insights-models) thead th,
+  .kb-insights-table:not(.kb-insights-models) tbody td:not(:first-child) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .kb-insights-table:not(.kb-insights-models) tbody td:first-child {
+    flex: 1 1 100%;
+    font-weight: 500;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+/* A review's finding on a phone (MI-141): its pick box floats at the start of its first line, its
+   number, severity and status on that line, and its title and text take the whole width below
+   (they stood in a column beside the box and the number). */
+@media (max-width: 48em) {
+  .kb-finding > .mantine-Group-root {
+    display: block;
+  }
+
+  .kb-finding > .mantine-Group-root > .mantine-Checkbox-root {
+    float: left;
+    margin-right: 8px;
+  }
+
+  .kb-finding > .mantine-Group-root > .kb-grow > .mantine-Group-root:first-child {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .kb-finding .kb-finding-title {
+    order: 9;
+    flex: 1 1 100%;
+  }
+
+  .kb-finding .kb-finding-title + .mantine-Text-root {
+    margin-left: auto;
+  }
+}

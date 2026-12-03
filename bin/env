@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# A project's environment variables outside the board, decrypted by bin/env.mjs.
+#   env <project> [--list <name>]                   print a list as a .env file
+#   env <project> [--list <name>] -o <file>         write it to <file>, readable by you alone
+#   env <project> [--list <name>] -- <command>...   run <command> with it in its environment
+# --list can be left out when the project has only one list.
+# The passphrase comes from MEM_ISLAND_ENV_PASSPHRASE, or else is asked on the terminal.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+exec node "$DIR/bin/env.mjs" "$@"

@@ -1,0 +1,28 @@
+# Pull requests are not taken here (CONTRIBUTING.md): this repository is exported from Mem-Island's
+# source at each release, so each new one is closed with a note that points to issues. It runs on
+# pull_request_target, in this repository's own context, and never checks out or runs the pull
+# request's code: it reads the pull request's number alone.
+name: Close pull requests
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close it, with a note
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          NOTE: >-
+            Thank you for this. Mem-Island does not take pull requests: this repository is
+            exported from the source at each release, so a change made here cannot be merged.
+            Please open an issue instead, saying what the change is for; a few lines of code
+            there are welcome. CONTRIBUTING.md says more.
+        run: gh pr close "$NUMBER" --repo "$REPO" --comment "$NOTE"

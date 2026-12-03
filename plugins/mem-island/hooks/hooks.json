@@ -1,0 +1,66 @@
+{
+  "description": "Mem-Island: read the memory before changing a file, again after a compaction; a reminder at the end.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hooks.mjs\" gate"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__(mem-island|plugin_mem-island_mem-island)__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hooks.mjs\" stamp"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hooks.mjs\" changed"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__(mem-island|plugin_mem-island_mem-island)__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hooks.mjs\" board"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hooks.mjs\" forget"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hooks.mjs\" stop"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "mem-island",
+  "owner": {
+    "name": "Mem-Island",
+    "url": "https://mem-island.com"
+  },
+  "metadata": {
+    "description": "Mem-Island’s plugins.",
+    "version": "1.3.3"
+  },
+  "plugins": [
+    {
+      "name": "mem-island",
+      "source": "./plugins/mem-island",
+      "description": "Mem-Island in Claude Code: the board’s MCP server, and hooks that make a session read the project’s memory before it changes a file, again after a compaction, and remind it to write to the board.",
+      "version": "1.3.3",
+      "author": {
+        "name": "Mem-Island",
+        "url": "https://mem-island.com"
+      },
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+node_modules/
+*.tmp
+# bin/import's and bin/env's default folder: an export unpacked here is never committed (MI-143).
+/data/
+dist/
+.wrangler/
+site/.astro/
+.claude/
+# Related's measures (bin/related-eval.mjs), kept on the board
+related-eval-*.json

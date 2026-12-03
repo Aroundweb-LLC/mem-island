@@ -1,0 +1,50 @@
+{
+  "name": "mem-island",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mem-Island: a project's memory and its work, hosted: a Node app with Postgres behind a Cloudflare Worker",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node cloud/dev.mjs",
+    "build": "node bin/build-page.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.19",
+    "@better-auth/oauth-provider": "1.7.19",
+    "better-auth": "1.7.19",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@mantine/core": "9.7.4",
+    "@mantine/dates": "9.7.4",
+    "@mantine/hooks": "9.7.4",
+    "@mantine/notifications": "9.7.4",
+    "@mantine/schedule": "9.7.4",
+    "@mantine/spotlight": "9.7.4",
+    "@mantine/tiptap": "9.7.4",
+    "@tabler/icons-react": "3.49.0",
+    "@tiptap/extension-link": "3.32.0",
+    "@tiptap/extension-list": "3.32.0",
+    "@tiptap/extension-table": "3.32.0",
+    "@tiptap/markdown": "3.32.0",
+    "@tiptap/pm": "3.32.0",
+    "@tiptap/react": "3.32.0",
+    "@tiptap/starter-kit": "3.32.0",
+    "dayjs": "1.11.23",
+    "html-to-pdfmake": "2.5.35",
+    "jsdom": "30.1.3",
+    "mantine-datatable": "9.4.0",
+    "mermaid": "12.2.0",
+    "pdfmake": "0.3.11",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "three-forcegraph": "1.43.6",
+    "three-spritetext": "1.10.0",
+    "vite": "8.3.5"
+  }
+}

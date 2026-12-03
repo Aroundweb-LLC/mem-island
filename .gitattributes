@@ -1,0 +1,4 @@
+# What runs on the VPS keeps its line ends on every system: a checkout on Windows, and the
+# archive bin/deploy-vps.mjs makes there, would give bash and systemd CRLF otherwise (MI-57).
+vps/** text eol=lf
+bin/deploy-vps.sh text eol=lf

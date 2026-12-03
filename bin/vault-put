@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Sends files to a project's vault on the cloud board, sealed to its key, by bin/vault-put.mjs.
+#   vault-put <project> <file>...
+# MEM_ISLAND_URL is the board's address and MEM_ISLAND_TOKEN a token made in the page.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+exec node "$DIR/bin/vault-put.mjs" "$@"
